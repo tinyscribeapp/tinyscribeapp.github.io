@@ -305,9 +305,9 @@ h1{font-size:clamp(2.4rem,12vw,3.2rem)}.lede{font-size:1.05rem}
  <h2>Questions, ideas, bugs?</h2>
  <p class="lede">TinyScribe is made by one person. Tell me what to fix or add, or say hello.</p>
  <div class="btns"><a class="btn" href="https://x.com/vishnuchi" target="_blank" rel="noopener">Message @vishnuchi on X</a><a class="btn o" href="https://www.linkedin.com/in/vishnuchilamakuru" target="_blank" rel="noopener">LinkedIn</a></div>
- <div class="coffee"><div><h3>Like TinyScribe?</h3><p>It is free, with no ads and no tracking. If it saves you some typing, a coffee keeps it going.</p></div><a class="btn" href="https://buymeacoffee.com/vishnuchi" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
+ <div class="coffee"><div><h3>Like TinyScribe?</h3><p>The app is free, with no ads and no tracking. If it saves you some typing, a coffee keeps it going.</p></div><a class="btn" href="https://buymeacoffee.com/vishnuchi" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
 </div></section>
-<footer><span>TinyScribe · MIT licence</span><span>Built on TinyASR</span><a href="https://x.com/vishnuchi">@vishnuchi on X</a><a href="https://www.linkedin.com/in/vishnuchilamakuru">LinkedIn</a><a href="https://buymeacoffee.com/vishnuchi">Buy me a coffee</a></footer>
+<footer><span>TinyScribe · MIT licence</span><span>This website counts visits and clicks with Google Analytics. The app itself collects nothing.</span><span>Built on TinyASR</span><a href="https://x.com/vishnuchi">@vishnuchi on X</a><a href="https://www.linkedin.com/in/vishnuchilamakuru">LinkedIn</a><a href="https://buymeacoffee.com/vishnuchi">Buy me a coffee</a></footer>
 
 <script>
 (function(){
@@ -349,5 +349,36 @@ h1{font-size:clamp(2.4rem,12vw,3.2rem)}.lede{font-size:1.05rem}
 })();
 </script>
 <script>(function(){var b=document.getElementById('burger'),m=document.getElementById('mnav');if(!b)return;function c(){m.classList.remove('open');b.setAttribute('aria-expanded','false')}b.onclick=function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)};m.addEventListener('click',function(e){if(e.target.tagName==='A')c()});document.addEventListener('keydown',function(e){if(e.key==='Escape')c()})})()</script>
+<script>
+/* Analytics (Google Analytics 4). Set GA_ID to the real Measurement ID; until then nothing loads or is sent. */
+(function(){
+var GA_ID="G-XXXXXXXXXX";
+if(!/^G-[A-Z0-9]{6,}$/.test(GA_ID)||GA_ID==="G-XXXXXXXXXX")return;
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag("js",new Date());gtag("config",GA_ID);
+var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(g);
+function ev(n,p){try{gtag("event",n,p||{})}catch(e){}}
+function where(el){var s=el.closest("header,footer,section");return s?(s.id||s.tagName.toLowerCase()):"page"}
+/* One capture-phase click listener, so it still fires when the page unloads on a link click. */
+document.addEventListener("click",function(e){
+ var t=e.target.closest("a,button");if(!t)return;var w=where(t),h=t.getAttribute("href")||"";
+ if(t.id==="copy")return ev("copy_install_command",{location:w});
+ if(t.id==="burger")return ev("menu_toggle",{location:w});
+ if(t.id==="prev"||t.id==="next"||t.closest("#dots"))return ev("welcome_tour_navigate",{control:t.id||"dot"});
+ if(h.indexOf("buymeacoffee")>-1)return ev("buy_me_a_coffee",{location:w});
+ if(h.indexOf("/releases/latest")>-1)return ev("download_zip",{location:w});
+ if(h.indexOf("tinyscribe-releases")>-1)return ev("install_notes",{location:w});
+ if(h.indexOf("x.com")>-1)return ev("contact_x",{location:w});
+ if(h.indexOf("linkedin")>-1)return ev("contact_linkedin",{location:w});
+ if(h==="#get")return ev("get_it_click",{location:w});
+ if(h.charAt(0)==="#")return ev("nav_click",{target:h.slice(1),location:w});
+},true);
+/* FAQ questions opened */
+document.querySelectorAll("#faq details").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)ev("faq_open",{question:(d.querySelector("summary")||{}).textContent})})});
+/* Each section seen once */
+if("IntersectionObserver" in window){var seen={},io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!seen[x.target.id]){seen[x.target.id]=1;ev("view_section",{section:x.target.id});io.unobserve(x.target)}})},{threshold:.1});
+ ["how","tour","features","get","faq","contact"].forEach(function(i){var el=document.getElementById(i);if(el)io.observe(el)})}
+})();
+</script>
 </body>
 </html>
