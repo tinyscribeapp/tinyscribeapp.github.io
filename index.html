@@ -130,6 +130,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .faq summary::after{content:"+";font-size:1.4rem;color:#8fa0ff;flex:none;transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{color:var(--mut);padding-bottom:18px;font-size:.98rem}
+.film{margin-top:32px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#05061a;box-shadow:0 30px 80px #000a,0 0 90px #4d63ff33}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 /* cta */
 .cta{text-align:center;overflow:hidden}
 .cta::before{content:"";position:absolute;inset:auto 0 -260px;height:420px;background:radial-gradient(closest-side,#4d63ffaa,transparent);pointer-events:none}
@@ -193,7 +195,7 @@ h1{font-size:clamp(2.4rem,12vw,3.2rem)}.lede{font-size:1.05rem}
     <h1>Hold a key.<br>Say it.<br><span class="grad">It types.</span></h1>
     <p class="lede">Offline voice typing for your Mac. Hold <strong>Fn</strong>, speak in English, Hindi, Telugu and more, and the words land at your cursor in any app. Nothing leaves your Mac.</p>
     <div class="pop" aria-label="The TinyScribe popup while you speak"><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><b>Please share the release notes</b><small>English · release Fn to paste, Esc cancels</small></div><span class="go" aria-hidden="true">↑</span></div>
-    <div class="btns"><a class="btn" href="#get">Download</a><a class="btn o" href="#tour">See the welcome tour</a></div>
+    <div class="btns"><a class="btn" href="#get">Download</a><a class="btn o" href="#film">Watch the film</a></div>
     <p class="fine">Free and open source (MIT). No account. No Apple developer account needed to install.</p>
    </div>
    <div class="stage" id="stage" aria-hidden="true">
@@ -206,6 +208,13 @@ h1{font-size:clamp(2.4rem,12vw,3.2rem)}.lede{font-size:1.05rem}
   </div>
  </div>
 </section>
+
+<section class="band" id="film"><div class="in">
+ <p class="eyebrow">Launch film</p>
+ <h2>See it type, in 69 seconds</h2>
+ <div class="film"><video controls playsinline preload="none" poster="assets/launch-poster.jpg" width="1920" height="1080" src="assets/launch.mp4" aria-label="TinyScribe launch film: hold a key, speak, and the words appear at the cursor, in English and in Hindi. Music and voiceover, with captions."><track kind="captions" src="assets/launch.vtt" srclang="en" label="Captions"></video></div>
+ <p class="fine">The app screens in the film are recreated. The dictated words and their timing come from TinyScribe itself; the voices are synthetic.</p>
+</div></section>
 
 <section class="band" id="how"><div class="in">
  <p class="eyebrow">How it works</p>
@@ -402,9 +411,11 @@ document.addEventListener("click",function(e){
 },true);
 /* FAQ questions opened */
 document.querySelectorAll("#faq details").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)ev("faq_open",{question:(d.querySelector("summary")||{}).textContent})})});
+/* Launch film: first play, and watched to the end */
+var fv=document.querySelector("#film video");if(fv){fv.addEventListener("play",function(){ev("film_play")},{once:true});fv.addEventListener("ended",function(){ev("film_complete")},{once:true})}
 /* Each section seen once */
 if("IntersectionObserver" in window){var seen={},io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!seen[x.target.id]){seen[x.target.id]=1;ev("view_section",{section:x.target.id});io.unobserve(x.target)}})},{threshold:.1});
- ["how","tour","features","get","faq","contact"].forEach(function(i){var el=document.getElementById(i);if(el)io.observe(el)})}
+ ["film","how","tour","features","get","faq","contact"].forEach(function(i){var el=document.getElementById(i);if(el)io.observe(el)})}
 })();
 </script>
 <div class="cpop" id="cpop" role="dialog" aria-label="Support TinyScribe" aria-hidden="true">
