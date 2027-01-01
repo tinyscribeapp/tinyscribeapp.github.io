@@ -113,6 +113,13 @@ code{font:500 .85em ui-monospace,Menlo,monospace;background:#ffffff14;border-rad
 .row.rev .pic img{transform:rotateY(7deg) rotateX(2deg)}
 .pic:hover img{transform:none}
 .feats{margin-top:clamp(56px,8vw,96px)}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.cc{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:18px;background:var(--glass);border:1px solid var(--line);text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
+.cc:hover{transform:translateY(-3px);border-color:#8fa0ff88;background:#ffffff12}
+.cc .ci{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(135deg,#4d63ff55,#9b6bff55);border:1px solid var(--line)}
+.cc b{display:block;font-size:1.05rem}.cc b i{font-style:normal;color:#8fa0ff;transition:transform .2s;display:inline-block}.cc:hover b i{transform:translateX(4px)}
+.cc em{display:block;font-style:normal;color:var(--mut);font-size:.94rem;line-height:1.45;margin-top:4px}
+@media (max-width:700px){.cgrid{grid-template-columns:minmax(0,1fr)}.cc{padding:18px}}
 .coffee{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:36px;padding:24px;background:var(--glass);border:1px solid var(--line);border-top:4px solid var(--cap);border-radius:18px}
 .coffee>div{flex:1 1 300px}.coffee p{color:var(--mut);font-size:.95rem;margin-top:4px}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
@@ -156,6 +163,19 @@ h1{font-size:clamp(2.4rem,12vw,3.2rem)}.lede{font-size:1.05rem}
 @media (max-width:940px){.links,.acts .coffee-nav{display:none}.bar{grid-template-columns:1fr auto}.burger{display:flex}.getit{min-height:40px!important;padding:0 18px}header.site{padding:8px max(5vw,16px)}.acts{gap:8px}
 .mnav.open{display:flex;flex-direction:column;max-width:1140px;margin:10px auto 4px;padding:8px;border-radius:18px;background:#12152ef2;border:1px solid var(--line)}
 .mnav a{text-decoration:none;color:var(--ink);font-weight:600;padding:14px;border-radius:12px;min-height:48px;display:flex;align-items:center}.mnav a+a{border-top:1px solid var(--line)}}
+.cpop{position:fixed;z-index:60;right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));padding:18px;border-radius:18px;background:#12152ef7;border:1px solid var(--line);box-shadow:0 20px 60px #000a;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transform:translateY(24px);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+.cpop.show{transform:none;opacity:1;pointer-events:auto}
+.cpop .x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:1.3rem;line-height:1;cursor:pointer}
+.cpop .x:hover{color:var(--ink);background:#ffffff14}
+.cpop .hd{display:flex;gap:14px;align-items:center;padding-right:22px}
+.cpop .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(135deg,#4d63ff55,#9b6bff55);border:1px solid var(--line)}
+.cpop h3{font-size:1.05rem}.cpop p{color:var(--mut);font-size:.92rem;line-height:1.4;margin-top:2px}
+.cpop .ac{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:14px}
+.cpop .ac a,.cpop .ac button{min-height:42px;border-radius:999px;font-weight:700;font-size:.92rem;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.cpop .later{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.cpop .later:hover{color:var(--ink);border-color:var(--ink)}
+.cpop .cpgo{background:var(--cap);color:#10132a;border:0}
+@media (prefers-reduced-motion:reduce){.cpop{transition:none}}
 @media (prefers-reduced-motion:reduce){.bars i,.scene img{animation:none}.ring,.scene,.rv,.feats li{transition:none}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -304,7 +324,13 @@ h1{font-size:clamp(2.4rem,12vw,3.2rem)}.lede{font-size:1.05rem}
  <p class="eyebrow">Contact &amp; support</p>
  <h2>Questions, ideas, bugs?</h2>
  <p class="lede">TinyScribe is made by one person. Tell me what to fix or add, or say hello.</p>
- <div class="btns"><a class="btn" href="https://x.com/vishnuchi" target="_blank" rel="noopener">Message @vishnuchi on X</a><a class="btn o" href="https://www.linkedin.com/in/vishnuchilamakuru" target="_blank" rel="noopener">LinkedIn</a></div>
+ <div class="cgrid">
+  <a class="cc" data-k="bug" href="https://github.com/tinyscribeapp/tinyscribe-releases/issues/new?title=Problem%3A%20&body=What%20happened%3A%0A%0AWhat%20I%20expected%3A%0A%0ASteps%20to%20repeat%20it%3A%0A%0AMac%20model%20and%20macOS%20version%3A%0ATinyScribe%20version%3A%0AApp%20I%20was%20dictating%20into%3A%0A%0A%28Please%20do%20not%20paste%20recordings%20or%20private%20text.%29" target="_blank" rel="noopener"><span class="ci">🐞</span><span><b>Report a problem <i>→</i></b><em>Something broke or pasted the wrong thing? Tell me what you did, your Mac and the app you were in.</em></span></a>
+  <a class="cc" data-k="idea" href="https://github.com/tinyscribeapp/tinyscribe-releases/issues/new?title=Idea%3A%20&body=What%20I%20would%20like%20TinyScribe%20to%20do%3A%0A%0AWhy%20it%20would%20help%3A%0A" target="_blank" rel="noopener"><span class="ci">💡</span><span><b>Suggest a feature <i>→</i></b><em>A language, a shortcut, a setting you miss. Describe it and why it would help.</em></span></a>
+  <a class="cc" href="https://x.com/vishnuchi" target="_blank" rel="noopener"><span class="ci">✉️</span><span><b>Message me on X <i>→</i></b><em>Quick question or feedback? @vishnuchi, DMs are open.</em></span></a>
+  <a class="cc" href="https://www.linkedin.com/in/vishnuchilamakuru" target="_blank" rel="noopener"><span class="ci">🤝</span><span><b>Work together <i>→</i></b><em>Partnerships, press or something bigger. Say hello on LinkedIn.</em></span></a>
+ </div>
+ <p class="fine">Reporting a problem? Please do not share recordings or private text. Issues are public on GitHub, and a GitHub account is needed for them.</p>
  <div class="coffee"><div><h3>Like TinyScribe?</h3><p>The app is free, with no ads and no tracking. If it saves you some typing, a coffee keeps it going.</p></div><a class="btn" href="https://buymeacoffee.com/vishnuchi" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
 </div></section>
 <footer><span>TinyScribe · MIT licence</span><span>This website counts visits and clicks with Google Analytics. The app itself collects nothing.</span><span>Built on TinyASR</span><a href="https://x.com/vishnuchi">@vishnuchi on X</a><a href="https://www.linkedin.com/in/vishnuchilamakuru">LinkedIn</a><a href="https://buymeacoffee.com/vishnuchi">Buy me a coffee</a></footer>
@@ -358,7 +384,7 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(argu
 gtag("js",new Date());gtag("config",GA_ID);
 var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(g);
 function ev(n,p){try{gtag("event",n,p||{})}catch(e){}}
-function where(el){var s=el.closest("header,footer,section");return s?(s.id||s.tagName.toLowerCase()):"page"}
+function where(el){var s=el.closest("header,footer,section,.cpop");return s?(s.id||s.tagName.toLowerCase()):"page"}
 /* One capture-phase click listener, so it still fires when the page unloads on a link click. */
 document.addEventListener("click",function(e){
  var t=e.target.closest("a,button");if(!t)return;var w=where(t),h=t.getAttribute("href")||"";
@@ -368,6 +394,7 @@ document.addEventListener("click",function(e){
  if(h.indexOf("buymeacoffee")>-1)return ev("buy_me_a_coffee",{location:w});
  if(h.indexOf("/releases/latest")>-1)return ev("download_zip",{location:w});
  if(h.indexOf("tinyscribe-releases")>-1)return ev("install_notes",{location:w});
+ if(h.indexOf("/issues/new")>-1)return ev("contact_issue",{kind:t.getAttribute("data-k")});
  if(h.indexOf("x.com")>-1)return ev("contact_x",{location:w});
  if(h.indexOf("linkedin")>-1)return ev("contact_linkedin",{location:w});
  if(h==="#get")return ev("get_it_click",{location:w});
@@ -378,6 +405,37 @@ document.querySelectorAll("#faq details").forEach(function(d){d.addEventListener
 /* Each section seen once */
 if("IntersectionObserver" in window){var seen={},io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!seen[x.target.id]){seen[x.target.id]=1;ev("view_section",{section:x.target.id});io.unobserve(x.target)}})},{threshold:.1});
  ["how","tour","features","get","faq","contact"].forEach(function(i){var el=document.getElementById(i);if(el)io.observe(el)})}
+})();
+</script>
+<div class="cpop" id="cpop" role="dialog" aria-label="Support TinyScribe" aria-hidden="true">
+ <button type="button" class="x" id="cpx" aria-label="Close">×</button>
+ <div class="hd"><span class="ic">☕</span><div><h3>Enjoying TinyScribe?</h3><p>The app is free, offline and ad-free. A coffee keeps it that way.</p></div></div>
+ <div class="ac"><button type="button" class="later" id="cplater">Maybe later</button><a class="cpgo" id="cpgo" href="https://buymeacoffee.com/vishnuchi" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
+</div>
+<script>
+/* Coffee nudge: a small closeable card after real engagement. At most twice ever, a week apart; remembered in localStorage. */
+(function(){
+var C="ts-coffee-shown",L="ts-coffee-last",DAY=864e5,el=document.getElementById("cpop");if(!el)return;
+function get(k){try{return Number(localStorage.getItem(k)||0)}catch(e){return 99}}
+function set(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+function allowed(){return get(C)<2&&(!get(L)||Date.now()-get(L)>7*DAY)}
+if(!allowed())return;
+function ev(n){try{window.gtag&&gtag("event",n)}catch(e){}}
+var seen=0,maxY=0,last=Date.now(),shown=false;
+addEventListener("scroll",function(){maxY=Math.max(maxY,scrollY)},{passive:true});
+var t=setInterval(function(){
+ var now=Date.now();if(!document.hidden)seen+=now-last;last=now;
+ if(shown){clearInterval(t);return}
+ if(!((seen>25000&&maxY>1200)||seen>90000))return;
+ var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;
+ shown=true;clearInterval(t);set(C,get(C)+1);set(L,Date.now());
+ el.classList.add("show");el.setAttribute("aria-hidden","false");ev("coffee_prompt_shown");
+},2000);
+function close(why){el.classList.remove("show");el.setAttribute("aria-hidden","true");ev("coffee_prompt_"+why)}
+document.getElementById("cpx").onclick=function(){close("closed")};
+document.getElementById("cplater").onclick=function(){close("later")};
+document.getElementById("cpgo").addEventListener("click",function(){close("clicked")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&el.classList.contains("show"))close("closed")});
 })();
 </script>
 </body>
